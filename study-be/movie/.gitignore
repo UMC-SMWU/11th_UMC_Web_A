@@ -35,7 +35,12 @@ npm-debug.log*
 .env.test.local
 .env.production.local
 .env.local
+.env.production
+*.pem
 
 # temp directory
 .temp
 .tmp
+
+# 공유용 예시 파일은 Git에 올림
+!.env.production.example
