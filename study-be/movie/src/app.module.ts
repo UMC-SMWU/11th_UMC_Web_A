@@ -31,6 +31,13 @@ import { RatingService } from './service/rating.service';
       database: process.env.DB_NAME,
       autoLoadEntities: true,
       synchronize: process.env.DB_SYNCHRONIZE === 'true',
+      extra: {
+        connectionLimit: 20, // 기본 10
+        connectTimeout: 5000,
+        waitForConnections: true,
+        queueLimit: 0,
+      },
+      maxQueryExecutionTime: 5000, // 이보다 느린 쿼리를 로그로 남긴다
     }),
     TypeOrmModule.forFeature([Member, Rating, Favorite]),
     JwtModule.registerAsync({
