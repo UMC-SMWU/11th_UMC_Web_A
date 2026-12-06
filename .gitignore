@@ -6,3 +6,8 @@ build/
 out/
 .env
 .DS_Store
+
+# 비밀 값/키 파일 (절대 올리지 않는다)
+*.pem
+.env.*
+!.env.production.example
